@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Portfolio</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- Bootstrap Icons (for social icons) -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+  />
+
+  
+
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #e3e5e8;
+      background-image: url("");
+    }
+
+    /* ==== LAYOUT ==== */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 260px;
+      background: #050b1a;
+      color: #fff;
+      padding: 1.5rem 1rem;
+      overflow-y: auto;
+      z-index: 1000;
+    }
+
+    .sidebar a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .sidebar .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.55rem 0.9rem;
+      border-radius: 50px;
+      margin-bottom: 0.25rem;
+      font-size: 0.94rem;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .sidebar .nav-link i {
+      font-size: 1rem;
+    }
+
+    .sidebar .nav-link.active,
+    .sidebar .nav-link:hover {
+      background: #0d6efd;
+      color: #fff;
+    }
+
+    .sidebar .profile-img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .social-links a {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 0.4rem;
+      background: rgba(255, 255, 255, 0.06);
+      font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+
+    .social-links a:hover {
+      background: #0d6efd;
+    }
+
+    .main-content {
+      margin-left: 260px;
+      padding: 2rem 1.5rem;
+    }
+
+    @media (max-width: 991.98px) {
+      .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+      }
+      .main-content {
+        margin-left: 0;
+      }
+    }
+
+    /* ==== HERO ==== */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background: url("https://wallpaperaccess.com/full/5651999.jpg") center/cover
+        no-repeat;
+      color: #fff;
+      position: relative;
+    }
+
+    #hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+    }
+
+    #hero .hero-inner {
+      position: relative;
+      max-width: 650px;
+    }
+
+    #hero h1 {
+      font-size: 3rem;
+      font-weight: 700;
+    }
+
+    #hero p {
+      font-size: 1.3rem;
+      margin-top: 0.5rem;
+    }
+
+    /* ==== SECTIONS ==== */
+    section {
+      padding: 4rem 0;
+    }
+
+    .section-title h2 {
+      font-size: 1.75rem;
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+    }
+
+    .section-title span {
+      width: 60px;
+      height: 3px;
+      display: inline-block;
+      background: #0d6efd;
+      margin-bottom: 0.75rem;
+    }
+
+    /* ==== SKILLS ==== */
+    .skill-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      margin-bottom: 0.25rem;
+    }
+
+    /* ==== RESUME ==== */
+    .timeline-item {
+      padding-left: 1.5rem;
+      border-left: 2px solid #0d6efd;
+      margin-bottom: 1.8rem;
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #0d6efd;
+      position: absolute;
+      left: -6px;
+      top: 3px;
+    }
+
+    /* ==== CONTACT ==== */
+    .contact-info i {
+      font-size: 1.5rem;
+      margin-right: 0.75rem;
+      color: #0d6efd;
+    }
+
+    footer {
+      padding: 1.5rem 0;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #777;
+    }
+
+/* Hero role blinking + glow */
+.hero-role {
+  font-size: 1.3rem;
+  margin-top: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  color: #e5f3ff;
+  text-shadow: 0 0 4px rgba(0, 255, 255, 0.4);
+  animation: roleBlink 1.6s infinite alternate;
+}
+
+/* Blink + glow animation */
+@keyframes roleBlink {
+  0% {
+    opacity: 0.3;
+    text-shadow: none;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    text-shadow: 0 0 8px #38bdf8, 0 0 16px #22c55e;
+    transform: translateY(-1px);
+  }
+  100% {
+    opacity: 0.6;
+    text-shadow: 0 0 4px rgba(0, 255, 255, 0.4);
+    transform: translateY(0);
+  }
+}
+
+/* Contact Section Boxes */
+.contact-box {
+  background: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.contact-box h5 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.info-item i {
+  font-size: 28px;
+  color: #007bff;
+  flex-shrink: 0;
+}
+
+.right-box form input,
+.right-box form textarea {
+  border-radius: 10px;
+  padding: 12px;
+  border: 1px solid #ccc;
+}
+
+.right-box button {
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+
+  </style>
+</head>
+
+<body>
+  <!-- SIDE BAR -->
+  <aside class="sidebar">
+    <div class="d-flex flex-column align-items-center text-center mb-4">
+      <img
+        src="images\sm.jpg"
+        alt="Profile"
+        class="profile-img mb-3"
+      />
+      <h2 class="h4 mb-1">Swapna Musale</h2>
+      <p class="small text-secondary mb-2">Web Developer</p>
+
+      <div class="social-links mb-3">
+        <a href="#"><i class="bi bi-twitter-x"></i></a>
+        <a href="#"><i class="bi bi-facebook"></i></a>
+        <a href="#"><i class="bi bi-instagram"></i></a>
+        <a href="#"><i class="bi bi-linkedin"></i></a>
+      </div>
+    </div>
+
+    <nav class="nav flex-column">
+      <a class="nav-link active" href="#hero"><i class="bi bi-house-door"></i> <span>Home</span></a>
+      <a class="nav-link" href="#about"><i class="bi bi-person"></i> <span>About</span></a>
+      <a class="nav-link" href="#skills"><i class="bi bi-bar-chart"></i> <span>Skills</span></a>
+      <a class="nav-link" href="#resume"><i class="bi bi-file-earmark-text"></i> <span>Resume</span></a>
+      <a class="nav-link" href="#projects"><i class="bi bi-images"></i> <span>Projects</span></a>
+      <a class="nav-link" href="#contact"><i class="bi bi-envelope"></i> <span>Contact</span></a>
+    </nav>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+    <!-- HERO -->
+    <section id="hero" class="text-white">
+      <div class="container">
+        <div class="hero-inner">
+           <div class="container hero-inner" data-aos="fade-up"></div>
+          <h1>I'm Swapna Musale</h1>
+         <p class="hero-role">I'm a Python Full Stack Developer</p>
+
+         
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="container">
+        <div class="section-title">
+          <span></span>
+          <h2>About</h2>
+          <p class="text-muted">
+            I am a final-year BCA student and a Python Full Stack development learner. I enjoy building responsive web pages using HTML, CSS, JavaScript and Bootstrap. My academic project is a
+             “College Students Calorie Tracker” where students can track their daily calorie intake and stay healthy.
+          </p>
+        </div>
+
+        <div class="row align-items-center mt-4">
+          <div class="col-lg-4 text-center mb-4 mb-lg-0">
+            <img
+              src="images\profile.jpg"
+              class="img-fluid rounded"
+              alt="Profile"
+            />
+          </div>
+          <div class="col-lg-8">
+            <h3 class="h4 mb-3">Web Developer</h3>
+            <p class="small text-muted">
+             <p><em>Python full stack development student with interest in web development,
+  creating responsive websites and academic projects like a College Students' Calorie Tracker.</em></p>
+            </p>
+
+            <div class="row mt-3">
+              <div class="col-md-6">
+                <ul class="list-unstyled small">
+                  <li><strong>Birthday:</strong> 3 April 2002</li>
+                  <li><strong>Phone:</strong> +91 9565453245</li>
+                  <li><strong>City:</strong>Pune, Maharashtra</li>
+                </ul>
+              </div>
+              <div class="col-md-6">
+                <ul class="list-unstyled small">
+                  <li><strong>Age:</strong> 23</li>
+                  <li><strong>Degree:</strong>BCA</li>
+                  <li><strong>Email:</strong> swapnamusale555@gmail.com</li>
+                
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-title">
+          <span></span>
+          <h2>Skills</h2>
+          <p class="text-muted">
+          I specialize in frontend development with expertise in HTML, CSS, Bootstrap.
+           I also work confidently with JavaScript.
+          </p>
+        </div>
+
+        <div class="row mt-4">
+          <div class="col-md-6 mb-4">
+            <div class="skill-label">
+              <span>HTML</span><span>100%</span>
+            </div>
+            <div class="progress">
+              <div class="progress-bar" style="width: 100%" role="progressbar"></div>
+            </div>
+          </div>
+
+          <div class="col-md-6 mb-4">
+            <div class="skill-label">
+              <span>Bootstrap</span><span>90%</span>
+            </div>
+            <div class="progress">
+              <div class="progress-bar" style="width: 90%" role="progressbar"></div>
+            </div>
+          </div>
+
+          <div class="col-md-6 mb-4">
+            <div class="skill-label">
+              <span>CSS</span><span>85%</span>
+            </div>
+            <div class="progress">
+              <div class="progress-bar" style="width: 85%" role="progressbar"></div>
+            </div>
+          </div>
+
+          <div class="col-md-6 mb-4">
+            <div class="skill-label">
+              <span>JavaScript</span><span>75%</span>
+            </div>
+            <div class="progress">
+              <div class="progress-bar" style="width: 75%" role="progressbar"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESUME -->
+    <section id="resume">
+      <div class="container">
+        <div class="section-title">
+          <span></span>
+          <h2>Resume</h2>
+        </div>
+
+        <div class="row mt-4">
+          <div class="col-lg-6">
+            <h3 class="h5 mb-3">Summary</h3>
+            <div class="timeline-item">
+              <h4>Swapna Musale</h4>
+              <p class="fst-italic small">
+               “A frontend developer who loves turning ideas into interactive and responsive web experiences using modern technologies and clean design.”
+              </p>
+              <ul class="small">
+                <li>Solapur, Maharashtra</li>
+                <li>+91 9545345476</li>
+                <li>swapnamusale555@gmail.com</li>
+              </ul>
+            </div>
+
+            <h3 class="h5 mb-3">Education</h3>
+            <div class="timeline-item">
+              <h4>Bachelor in Computer Application</h4>
+              <h5 class="small text-muted">2022 – 2025</h5>
+              <p class="small">Vidya Prathishan Arts Science Commerce College, Baramati</p>
+              <p class="small text-muted">
+              “I am currently pursuing a Python Full Stack Development course where I am learning HTML, CSS, JavaScript, Bootstrap, and React.
+               Throughout my training, I have successfully completed multiple real-world projects such as a College Students Calorie Tracker.
+                I have also built several mini-projects that strengthened my skills, JavaScript logic, and overall problem-solving abilities.” 
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+  <h5>Higher Secondary Certificate (HSC)</h5>
+  <small class="text-muted">2020 – 2022 | Dyayanand college,Latur</small>
+  <p>
+    Completed HSC in Science stream with strong academic performance and active participation 
+    in school-level activities.
+  </p>
+</div>
+
+<div class="timeline-item">
+  <h5>Secondary School Certificate (SSC)</h5>
+  <small class="text-muted">2019 – 2020 | Swami Vivekanand Vidyalaya , Latur</small>
+  <p>
+    Successfully completed SSC with excellent results and involvement in co-curricular activities.
+  </p>
+</div>
+
+
+          
+          </div>
+        </div>
+      </div>
+    </section>
+
+       <!-- PROJECTS -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-title">
+          <h2>Projects</h2>
+          <p>“Developed a College Students Calorie Tracker that allows users to log meals, track calorie consumption, and view daily summaries.
+             Implemented with React for dynamic UI,and JavaScript logic for real-time calorie calculations.”
+           </p>
+        </div>
+
+        <div class="row">
+
+          <!-- Project 1 -->
+          <div class="col-md-6 col-lg-4 mb-4">
+            <div class="portfolio-item">
+              <img
+                src="images\project.jpg"
+                alt="College Students Calorie Tracker"
+              />
+              <div class="p-3">
+                <h5>College Students Calorie Tracker</h5>
+                <p class="small mb-2">
+                  Web app for students to track daily calories and get health insights.
+                </p>
+                <p class="small mb-2"><strong>Tech:</strong> React, Node.js,</p>
+        
+              </div>
+            </div>
+          </div>
+
+         
+
+
+   
+
+  <section id="contact">
+  <div class="container">
+
+    <div class="section-title" data-aos="fade-up">
+      <h2>Contact</h2>
+      <p>contact me.</p>
+    </div>
+
+    <div class="contact-container row g-4">
+
+      <!-- LEFT BOX -->
+      <div class="col-lg-5">
+        <div class="contact-box left-box" data-aos="fade-right">
+          <div class="info-item mb-4">
+            <i class="bi bi-geo-alt"></i>
+            <div>
+              <h5>Address</h5>
+              <p>solapur, Maharashtra, India</p>
+            </div>
+          </div>
+
+          <div class="info-item mb-4">
+            <i class="bi bi-telephone"></i>
+            <div>
+              <h5>Call</h5>
+              <p>+91 9545342654</p>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <i class="bi bi-envelope"></i>
+            <div>
+              <h5>Email</h5>
+              <p>swapnamusale555@gmail.com</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT BOX -->
+      <div class="col-lg-7">
+        <div class="contact-box right-box" data-aos="fade-left">
+          <form>
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <input type="text" class="form-control" placeholder="Your Name">
+              </div>
+              <div class="col-md-6">
+                <input type="email" class="form-control" placeholder="Your Email">
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <input type="text" class="form-control" placeholder="Subject">
+            </div>
+
+            <div class="mb-3">
+              <textarea rows="5" class="form-control" placeholder="Message"></textarea>
+            </div>
+
+            <button class="btn btn-primary w-100">Send Message
+              
+            </button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // auto year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // highlight active nav link on scroll
+    const sections = document.querySelectorAll("section");
+    const navLinks = document.querySelectorAll(".sidebar .nav-link");
+
+    window.addEventListener("scroll", () => {
+      let current = "";
+      sections.forEach((section) => {
+        const sectionTop = section.offsetTop - 120;
+        if (pageYOffset >= sectionTop) {
+          current = section.getAttribute("id");
+        }
+      });
+
+      navLinks.forEach((link) => {
+        link.classList.remove("active");
+        if (link.getAttribute("href") === "#" + current) {
+          link.classList.add("active");
+        }
+      });
+    });
+  </script>
+
+  <footer id="footer" class="footer text-center py-3">
+  <div class="container">
+    <div class="copyright">
+      &copy; 2025 <strong><span>My Portfolio</span></strong>. All Rights Reserved
+    </div>
+    <div class="credits">
+      Designed by <a href="#">Swapna Musale</a>
+    </div>
+  </div>
+</footer>
+
+
+
+</body>
+</html>
